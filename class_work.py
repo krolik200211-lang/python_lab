@@ -1,175 +1,190 @@
 
-//Приклад 1
+//приклад 1
+class Person:
+    def __init__(self, name):
+        self.name = name
 
-try:
-    number = int(input("Число: "))
-    print("Ви ввели:", number)
-except ValueError:
-    print("Помилка: введіть ціле число.")
-
-
-//Приклад 2
-
-try:
-    a = float(input("A: "))
-    b = float(input("B: "))
-    print("Результат:", a / b)
-except ValueError:
-    print("Потрібно ввести числа.")
-except ZeroDivisionError:
-    print("На нуль ділити не можна.")
+    def info(self):
+        return f"Ім'я: {self.name}"
 
 
-//Приклад 3
-
-numbers = [10, 20, 30]
-
-try:
-    index = int(input("Індекс: "))
-    print(numbers[index])
-except ValueError:
-    print("Індекс повинен бути цілим числом.")
-except IndexError:
-    print("Такого індексу немає.")
+person = Person("Ivan")
+print(person.name)
 
 
-//Приклад 4
+//приклад 2
 
-prices = {
-    "apple": 35,
-    "banana": 52
-}
-
-product = input("Товар: ")
-
-try:
-    print("Ціна:", prices[product])
-except KeyError:
-    print("Товар не знайдено.")
-
-print("Через get():", prices.get(product, "немає даних"))
+class Student(Person):
+    pass
 
 
-//Приклад 5
-
-try:
-    with open("data.txt", "r", encoding="utf-8") as file:
-        print(file.read())
-except FileNotFoundError:
-    print("Файл data.txt не знайдено.")
+class Teacher(Person):
+    pass
 
 
-//Приклад 6
+student = Student("Anna")
+teacher = Teacher("Olena")
 
-try:
-    a = int(input("A: "))
-    b = int(input("B: "))
-    result = a / b
-except ValueError:
-    print("A і B повинні бути цілими числами.")
-except ZeroDivisionError:
-    print("B не може дорівнювати нулю.")
+print(student.name)
+print(teacher.name)
+
+
+//приклад 3
+
+class Student(Person):
+    def __init__(self, name, group):
+        super().__init__(name)
+        self.group = group
+
+
+student = Student("Anna", "IT-10")
+print(student.name, student.group)
+
+
+//приклад 4
+
+person = Person("Ivan")
+print(person.info())
+
+
+//приклад 5
+
+class Student(Person):
+    def __init__(self, name, group):
+        super().__init__(name)
+        self.group = group
+
+    def info(self):
+        return f"Учень: {self.name}, група: {self.group}"
+
+
+class Teacher(Person):
+    def __init__(self, name, subject):
+        super().__init__(name)
+        self.subject = subject
+
+    def info(self):
+        return f"Викладач: {self.name}, предмет: {self.subject}"
+
+
+//приклад 6
+
+people = [
+    Person("Ivan"),
+    Student("Anna", "IT-10"),
+    Teacher("Olena", "Python")
+]
+
+for person in people:
+    print(person.info())
+
+
+//приклад 7
+
+class Course:
+    def __init__(self, title, teacher):
+        self.title = title
+        self.teacher = teacher
+        self.students = []
+
+
+teacher = Teacher("Olena", "Python")
+course = Course("Основи Python", teacher)
+
+
+//приклад 8
+
+class Course:
+    def __init__(self, title, teacher):
+        self.title = title
+        self.teacher = teacher
+        self.students = []
+
+    def add_student(self, student):
+        self.students.append(student)
+
+
+course = Course("Python", teacher)
+course.add_student(Student("Anna", "IT-10"))
+course.add_student(Student("Ivan", "IT-10"))
+
+
+//приклад 9
+
+def remove_student(self, name):
+    for student in self.students:
+        if student.name.lower() == name.lower():
+            self.students.remove(student)
+            return True
+    return False
+
+
+//приклад 10
+
+def find_student(self, name):
+    for student in self.students:
+        if student.name.lower() == name.lower():
+            return student
+    return None
+
+
+student = course.students[0]
+
+if student:
+    print(student.info())
 else:
-    print("Результат:", result)
+    print("Учня не знайдено.")
 
 
-//Приклад 7
+//приклад 11
 
-try:
-    age = int(input("Вік: "))
-except ValueError:
-    print("Некоректне число.")
-else:
-    print("Дані прийнято.")
-    print("Через 5 років:", age + 5)
+def average_rating(self):
+    if len(self.students) == 0:
+        return 0
 
+    total = 0
 
-//Приклад 8
+    for student in self.students:
+        total += student.average()
 
-try:
-    file = open("data.txt", "r", encoding="utf-8")
-    print(file.read())
-except FileNotFoundError:
-    print("Файл не знайдено.")
-else:
-    file.close()
-finally:
-    print("Спробу роботи з файлом завершено.")
+    return total / len(self.students)
 
-
-//Приклад 9
-
-def safe_int_input(message):
-    while True:
-        try:
-            return int(input(message))
-        except ValueError:
-            print("Введіть ціле число.")
-
-
-number = safe_int_input("Введіть число: ")
-print("Отримано:", number)
-
-
-def check_age(age):
-    if age < 0 or age > 120:
-        raise ValueError("Вік повинен бути від 0 до 120.")
-    return age
-
-
-try:
-    age = int(input("Вік: "))
-    check_age(age)
-    print("Вік прийнято.")
-except ValueError as error:
-    print("Помилка:", error)
-
-
-//Приклад 11
-
-def input_grade():
-    while True:
-        try:
-            grade = int(input("Оцінка 1..12: "))
-
-            if grade < 1 or grade > 12:
-                raise ValueError("Оцінка поза діапазоном.")
-
-            return grade
-
-        except ValueError as error:
-            print("Помилка:", error)
-
-
-grade = input_grade()
-print("Прийнято:", grade)
-
-
-//Приклад 12
-
-def show_menu():
-    print("1 - Додати")
-    print("2 - Переглянути")
-    print("0 - Вихід")
-
+//приклад 12
 
 while True:
-    show_menu()
+    print("\n1 - Додати студента")
+    print("2 - Показати студентів")
+    print("3 - Знайти студента")
+    print("0 - Вихід")
 
-    try:
-        choice = int(input("Ваш вибір: "))
+    choice = input("Ваш вибір: ")
 
-        if choice not in [0, 1, 2]:
-            raise ValueError("Невідомий пункт меню.")
+    if choice == "1":
+        name = input("ПІБ: ")
+        group = input("Група: ")
+        course.add_student(Student(name, group))
 
-    except ValueError as error:
-        print("Помилка:", error)
-        continue
+    elif choice == "2":
+        for student in course.students:
+            print(student.info())
 
-    if choice == 0:
-        print("Завершення програми.")
+    elif choice == "3":
+        name = input("ПІБ для пошуку: ")
+
+        found = None
+
+        for student in course.students:
+            if student.name.lower() == name.lower():
+                found = student
+                break
+
+        if found:
+            print(found.info())
+        else:
+            print("Учня не знайдено.")
+
+    elif choice == "0":
         break
-    elif choice == 1:
-        print("Додавання даних...")
-    elif choice == 2:
-        print("Перегляд даних...")
+
+    else:
+        print("Невідомий пункт меню.")
