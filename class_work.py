@@ -1,175 +1,141 @@
 
+# Класна робота. Колекції Python
+
 //Приклад 1
 
-try:
-    number = int(input("Число: "))
-    print("Ви ввели:", number)
-except ValueError:
-    print("Помилка: введіть ціле число.")
+grades = [10, 8, 12, 9, 11]
+
+print("Min:", min(grades))
+print("Max:", max(grades))
+print("Сума:", sum(grades))
+print("Середнє:", sum(grades) / len(grades))
 
 
 //Приклад 2
 
-try:
-    a = float(input("A: "))
-    b = float(input("B: "))
-    print("Результат:", a / b)
-except ValueError:
-    print("Потрібно ввести числа.")
-except ZeroDivisionError:
-    print("На нуль ділити не можна.")
+numbers = [5, 2, 9, 1]
+
+numbers.append(7)
+numbers.remove(2)
+numbers.sort()
+
+print(numbers)
 
 
 //Приклад 3
 
-numbers = [10, 20, 30]
+numbers = [12, -3, 4, -7, 10, 5]
+positive = []
 
-try:
-    index = int(input("Індекс: "))
-    print(numbers[index])
-except ValueError:
-    print("Індекс повинен бути цілим числом.")
-except IndexError:
-    print("Такого індексу немає.")
+for number in numbers:
+    if number > 0:
+        positive.append(number)
+
+print(positive)
 
 
 //Приклад 4
 
-prices = {
-    "apple": 35,
-    "banana": 52
-}
+point = (15, -4)
 
-product = input("Товар: ")
+x, y = point
 
-try:
-    print("Ціна:", prices[product])
-except KeyError:
-    print("Товар не знайдено.")
-
-print("Через get():", prices.get(product, "немає даних"))
+print("x:", x)
+print("y:", y)
 
 
 //Приклад 5
 
-try:
-    with open("data.txt", "r", encoding="utf-8") as file:
-        print(file.read())
-except FileNotFoundError:
-    print("Файл data.txt не знайдено.")
+names = ["Ivan", "Anna", "Ivan", "Olha", "Anna"]
+
+unique_names = set(names)
+
+print(unique_names)
 
 
 //Приклад 6
 
-try:
-    a = int(input("A: "))
-    b = int(input("B: "))
-    result = a / b
-except ValueError:
-    print("A і B повинні бути цілими числами.")
-except ZeroDivisionError:
-    print("B не може дорівнювати нулю.")
-else:
-    print("Результат:", result)
+math = {"Ivan", "Anna", "Olha"}
+python = {"Anna", "Maksym", "Ivan"}
+
+print("Спільні:", math & python)
+print("Тільки math:", math - python)
+print("Усі:", math | python)
 
 
 //Приклад 7
 
-try:
-    age = int(input("Вік: "))
-except ValueError:
-    print("Некоректне число.")
-else:
-    print("Дані прийнято.")
-    print("Через 5 років:", age + 5)
+prices = {"bread": 35, "milk": 48}
+
+prices["cheese"] = 120
+prices["bread"] = 38
+
+print(prices)
 
 
 //Приклад 8
 
-try:
-    file = open("data.txt", "r", encoding="utf-8")
-    print(file.read())
-except FileNotFoundError:
-    print("Файл не знайдено.")
-else:
-    file.close()
-finally:
-    print("Спробу роботи з файлом завершено.")
+prices = {
+    "bread": 38,
+    "milk": 48,
+    "cheese": 120
+}
+
+for product, price in prices.items():
+    print(product, "-", price, "грн")
 
 
 //Приклад 9
 
-def safe_int_input(message):
-    while True:
-        try:
-            return int(input(message))
-        except ValueError:
-            print("Введіть ціле число.")
+students = {
+    "Anna": [10, 11, 12],
+    "Ivan": [8, 9, 10]
+}
+
+print(students["Anna"])
 
 
-number = safe_int_input("Введіть число: ")
-print("Отримано:", number)
+//Приклад 10
 
+students = {
+    "Anna": [10, 11, 12],
+    "Ivan": [8, 9, 10]
+}
 
-def check_age(age):
-    if age < 0 or age > 120:
-        raise ValueError("Вік повинен бути від 0 до 120.")
-    return age
-
-
-try:
-    age = int(input("Вік: "))
-    check_age(age)
-    print("Вік прийнято.")
-except ValueError as error:
-    print("Помилка:", error)
+for name, grades in students.items():
+    average = sum(grades) / len(grades)
+    print(name, round(average, 2))
 
 
 //Приклад 11
 
-def input_grade():
-    while True:
-        try:
-            grade = int(input("Оцінка 1..12: "))
+students = {
+    "Anna": [10, 11, 12],
+    "Ivan": [8, 9, 10],
+    "Olha": [11, 12, 12]
+}
 
-            if grade < 1 or grade > 12:
-                raise ValueError("Оцінка поза діапазоном.")
+best_name = ""
+best_average = 0
 
-            return grade
+for name, grades in students.items():
+    average = sum(grades) / len(grades)
 
-        except ValueError as error:
-            print("Помилка:", error)
+    if average > best_average:
+        best_average = average
+        best_name = name
 
-
-grade = input_grade()
-print("Прийнято:", grade)
+print("Найкращий:", best_name, round(best_average, 2))
 
 
 //Приклад 12
 
-def show_menu():
-    print("1 - Додати")
-    print("2 - Переглянути")
-    print("0 - Вихід")
+grades = [10, 8, 12]
 
+point = (10, 20)
 
-while True:
-    show_menu()
+subjects = {"Python", "HTML", "Python"}
 
-    try:
-        choice = int(input("Ваш вибір: "))
+student = {"name": "Ivan", "grade": 11}
 
-        if choice not in [0, 1, 2]:
-            raise ValueError("Невідомий пункт меню.")
-
-    except ValueError as error:
-        print("Помилка:", error)
-        continue
-
-    if choice == 0:
-        print("Завершення програми.")
-        break
-    elif choice == 1:
-        print("Додавання даних...")
-    elif choice == 2:
-        print("Перегляд даних...")
+print(grades, point, subjects, student)
