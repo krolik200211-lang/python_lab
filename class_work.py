@@ -1,175 +1,108 @@
 
 //Приклад 1
-
-try:
-    number = int(input("Число: "))
-    print("Ви ввели:", number)
-except ValueError:
-    print("Помилка: введіть ціле число.")
+with open("hello.txt", "w", encoding="utf-8") as file:
+    file.write("Привіт, Python!\n")
 
 
 //Приклад 2
+with open("log.txt", "w", encoding="utf-8") as file:
+    file.write("Перший запуск\n")
 
-try:
-    a = float(input("A: "))
-    b = float(input("B: "))
-    print("Результат:", a / b)
-except ValueError:
-    print("Потрібно ввести числа.")
-except ZeroDivisionError:
-    print("На нуль ділити не можна.")
+with open("log.txt", "a", encoding="utf-8") as file:
+    file.write("Новий запис\n")
 
 
 //Приклад 3
-
-numbers = [10, 20, 30]
-
-try:
-    index = int(input("Індекс: "))
-    print(numbers[index])
-except ValueError:
-    print("Індекс повинен бути цілим числом.")
-except IndexError:
-    print("Такого індексу немає.")
+with open("hello.txt", "r", encoding="utf-8") as file:
+    text = file.read()
+    print(text)
 
 
 //Приклад 4
+with open("text.txt", "r", encoding="utf-8") as file:
+    text = file.read()
 
-prices = {
-    "apple": 35,
-    "banana": 52
-}
-
-product = input("Товар: ")
-
-try:
-    print("Ціна:", prices[product])
-except KeyError:
-    print("Товар не знайдено.")
-
-print("Через get():", prices.get(product, "немає даних"))
+print(text)
+print("Символів:", len(text))
 
 
 //Приклад 5
-
-try:
-    with open("data.txt", "r", encoding="utf-8") as file:
-        print(file.read())
-except FileNotFoundError:
-    print("Файл data.txt не знайдено.")
+with open("text.txt", "r", encoding="utf-8") as file:
+    for number, line in enumerate(file, start=1):
+        print(f"{number}: {line.strip()}")
 
 
 //Приклад 6
-
-try:
-    a = int(input("A: "))
-    b = int(input("B: "))
-    result = a / b
-except ValueError:
-    print("A і B повинні бути цілими числами.")
-except ZeroDivisionError:
-    print("B не може дорівнювати нулю.")
-else:
-    print("Результат:", result)
+with open("text.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        print(line.strip())
 
 
 //Приклад 7
+numbers = []
+with open("numbers.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        numbers.append(int(line.strip()))
 
-try:
-    age = int(input("Вік: "))
-except ValueError:
-    print("Некоректне число.")
-else:
-    print("Дані прийнято.")
-    print("Через 5 років:", age + 5)
+if numbers:
+    print("Мінімум:", min(numbers))
+    print("Максимум:", max(numbers))
+    print("Сума:", sum(numbers))
+    print("Середнє:", sum(numbers) / len(numbers))
 
 
 //Приклад 8
-
-try:
-    file = open("data.txt", "r", encoding="utf-8")
-    print(file.read())
-except FileNotFoundError:
-    print("Файл не знайдено.")
-else:
-    file.close()
-finally:
-    print("Спробу роботи з файлом завершено.")
+with open("students.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        name, score = line.strip().split(";")
+        print(name, int(score))
 
 
 //Приклад 9
+line = "Anna;Python;11"
+name, subject, grade = line.split(";")
 
-def safe_int_input(message):
-    while True:
-        try:
-            return int(input(message))
-        except ValueError:
-            print("Введіть ціле число.")
-
-
-number = safe_int_input("Введіть число: ")
-print("Отримано:", number)
+print("Учень:", name)
+print("Предмет:", subject)
+print("Оцінка:", int(grade))
 
 
-def check_age(age):
-    if age < 0 or age > 120:
-        raise ValueError("Вік повинен бути від 0 до 120.")
-    return age
+//Приклад 10
+selected = []
 
+with open("students.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        name, score = line.strip().split(";")
+        score = int(score)
 
-try:
-    age = int(input("Вік: "))
-    check_age(age)
-    print("Вік прийнято.")
-except ValueError as error:
-    print("Помилка:", error)
+        if score > 80:
+            selected.append([name, score])
+
+print(selected)
 
 
 //Приклад 11
+students = [
+    ["Anna", 91],
+    ["Ivan", 84],
+    ["Olha", 97]
+]
 
-def input_grade():
-    while True:
-        try:
-            grade = int(input("Оцінка 1..12: "))
+students.sort(key=lambda student: student[1], reverse=True)
 
-            if grade < 1 or grade > 12:
-                raise ValueError("Оцінка поза діапазоном.")
-
-            return grade
-
-        except ValueError as error:
-            print("Помилка:", error)
-
-
-grade = input_grade()
-print("Прийнято:", grade)
+for student in students:
+    print(student[0], student[1])
 
 
 //Приклад 12
+students = [
+    ["Olha", 97],
+    ["Anna", 91],
+    ["Ivan", 84]
+]
 
-def show_menu():
-    print("1 - Додати")
-    print("2 - Переглянути")
-    print("0 - Вихід")
+with open("result.txt", "w", encoding="utf-8") as file:
+    for name, score in students:
+        print(f"{name};{score}", file=file)
 
-
-while True:
-    show_menu()
-
-    try:
-        choice = int(input("Ваш вибір: "))
-
-        if choice not in [0, 1, 2]:
-            raise ValueError("Невідомий пункт меню.")
-
-    except ValueError as error:
-        print("Помилка:", error)
-        continue
-
-    if choice == 0:
-        print("Завершення програми.")
-        break
-    elif choice == 1:
-        print("Додавання даних...")
-    elif choice == 2:
-        print("Перегляд даних...")
+print("Звіт result.txt створено.")
