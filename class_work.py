@@ -1,141 +1,171 @@
-
-# Класна робота. Колекції Python
-
 //Приклад 1
 
-grades = [10, 8, 12, 9, 11]
+def say_hello():
+    print("Привіт, Python!")
 
-print("Min:", min(grades))
-print("Max:", max(grades))
-print("Сума:", sum(grades))
-print("Середнє:", sum(grades) / len(grades))
+
+say_hello()
 
 
 //Приклад 2
 
-numbers = [5, 2, 9, 1]
+def greet(name):
+    print(f"Привіт, {name}!")
 
-numbers.append(7)
-numbers.remove(2)
-numbers.sort()
 
-print(numbers)
+greet("Ivan")
+greet("Anna")
 
 
 //Приклад 3
 
-numbers = [12, -3, 4, -7, 10, 5]
-positive = []
+def area_rectangle(a, b):
+    return a * b
 
-for number in numbers:
-    if number > 0:
-        positive.append(number)
 
-print(positive)
+area = area_rectangle(7, 4)
+print("Площа:", area)
 
 
 //Приклад 4
 
-point = (15, -4)
+def square_print(x):
+    print(x * x)
 
-x, y = point
 
-print("x:", x)
-print("y:", y)
+def square_return(x):
+    return x * x
+
+
+square_print(5)
+
+result = square_return(5)
+print("Результат можна використати:", result + 10)
 
 
 //Приклад 5
 
-names = ["Ivan", "Anna", "Ivan", "Olha", "Anna"]
+def greet_default(name, message="Привіт"):
+    print(f"{message}, {name}!")
 
-unique_names = set(names)
 
-print(unique_names)
+greet_default("Anna")
+greet_default("Ivan", "Добрий день")
 
 
 //Приклад 6
 
-math = {"Ivan", "Anna", "Olha"}
-python = {"Anna", "Maksym", "Ivan"}
+def student_info(name, group, grade):
+    print(f"{name}: група {group}, оцінка {grade}")
 
-print("Спільні:", math & python)
-print("Тільки math:", math - python)
-print("Усі:", math | python)
+
+student_info(grade=11, name="Anna", group="10-IT")
 
 
 //Приклад 7
 
-prices = {"bread": 35, "milk": 48}
+def min_max(numbers):
+    return min(numbers), max(numbers)
 
-prices["cheese"] = 120
-prices["bread"] = 38
 
-print(prices)
+minimum, maximum = min_max([7, 2, 15, 4, 9])
+
+print("Min:", minimum)
+print("Max:", maximum)
 
 
 //Приклад 8
 
-prices = {
-    "bread": 38,
-    "milk": 48,
-    "cheese": 120
-}
-
-for product, price in prices.items():
-    print(product, "-", price, "грн")
+def is_valid_grade(grade):
+    return 1 <= grade <= 12
 
 
-//Приклад 9
+grade = int(input("Оцінка: "))
 
-students = {
-    "Anna": [10, 11, 12],
-    "Ivan": [8, 9, 10]
-}
-
-print(students["Anna"])
+if is_valid_grade(grade):
+    print("Коректна оцінка")
+else:
+    print("Помилка")
 
 
-//Приклад 10
+# Приклад 9. Кілька функцій для аналізу списку
 
-students = {
-    "Anna": [10, 11, 12],
-    "Ivan": [8, 9, 10]
-}
+def average(numbers):
+    return sum(numbers) / len(numbers)
 
-for name, grades in students.items():
-    average = sum(grades) / len(grades)
-    print(name, round(average, 2))
+
+def count_positive(numbers):
+    count = 0
+
+    for number in numbers:
+        if number > 0:
+            count += 1
+
+    return count
+
+
+numbers = [4, -2, 8, 0, 5]
+
+print("Середнє:", average(numbers))
+print("Додатних:", count_positive(numbers))
+
+
+# Приклад 10. *args
+
+def total_sum(*numbers):
+    total = 0
+
+    for number in numbers:
+        total += number
+
+    return total
+
+
+print(total_sum(5, 10))
+print(total_sum(1, 2, 3, 4, 5))
 
 
 //Приклад 11
 
-students = {
-    "Anna": [10, 11, 12],
-    "Ivan": [8, 9, 10],
-    "Olha": [11, 12, 12]
-}
-
-best_name = ""
-best_average = 0
-
-for name, grades in students.items():
-    average = sum(grades) / len(grades)
-
-    if average > best_average:
-        best_average = average
-        best_name = name
-
-print("Найкращий:", best_name, round(best_average, 2))
+def area_rectangle_main(a, b):
+    return a * b
 
 
-//Приклад 12
+def main():
+    width = float(input("Ширина: "))
+    height = float(input("Висота: "))
 
-grades = [10, 8, 12]
+    result = area_rectangle_main(width, height)
 
-point = (10, 20)
+    print("Площа:", result)
 
-subjects = {"Python", "HTML", "Python"}
 
-student = {"name": "Ivan", "grade": 11}
+main()
 
-print(grades, point, subjects, student)
+
+/Приклад 12
+
+def input_grades():
+    return [10, 8, 12, 9, 11]
+
+
+def average_grades(grades):
+    return sum(grades) / len(grades)
+
+
+def best_grade(grades):
+    return max(grades)
+
+
+def print_report(grades):
+    print("Оцінки:", grades)
+    print("Середній бал:", round(average_grades(grades), 2))
+    print("Найкраща оцінка:", best_grade(grades))
+
+
+def main_report():
+    grades = input_grades()
+    print_report(grades)
+
+
+main_report()
