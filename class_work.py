@@ -1,190 +1,201 @@
+//Приклад 1
 
-//приклад 1
-class Person:
+class Student:
+    def __init__(self, name, grades):
+        self.name = name
+        self.grades = grades
+
+student = Student("Anna", [10, 11, 12])
+print(student.name)
+print(student.grades)
+
+
+//Приклад 2
+
+class Student:
     def __init__(self, name):
         self.name = name
+        self.grades = []
 
-    def info(self):
-        return f"Ім'я: {self.name}"
+student1 = Student("Anna")
+student2 = Student("Ivan")
 
-
-person = Person("Ivan")
-print(person.name)
-
-
-//приклад 2
-
-class Student(Person):
-    pass
+print(student1.name)
+print(student2.name)
 
 
-class Teacher(Person):
-    pass
+//Приклад 3
 
+class Student:
+    def __init__(self, name):
+        self.name = name
+        self.grades = []
+
+    def add_grade(self, grade):
+        if 1 <= grade <= 12:
+            self.grades.append(grade)
+        else:
+            print("Оцінка повинна бути від 1 до 12.")
 
 student = Student("Anna")
-teacher = Teacher("Olena")
-
-print(student.name)
-print(teacher.name)
-
-
-//приклад 3
-
-class Student(Person):
-    def __init__(self, name, group):
-        super().__init__(name)
-        self.group = group
+student.add_grade(11)
+student.add_grade(15)
+print(student.grades)
 
 
-student = Student("Anna", "IT-10")
-print(student.name, student.group)
+//Приклад 4
+
+class Student:
+    def __init__(self, name, grades):
+        self.name = name
+        self.grades = grades
+
+    def average(self):
+        if len(self.grades) == 0:
+            return 0
+        return sum(self.grades) / len(self.grades)
+
+student = Student("Anna", [10, 11, 12])
+print(student.average())
 
 
-//приклад 4
+//Приклад 5
 
-person = Person("Ivan")
-print(person.info())
+class Student:
+    def __init__(self, name, grades):
+        self.name = name
+        self.grades = grades
 
-
-//приклад 5
-
-class Student(Person):
-    def __init__(self, name, group):
-        super().__init__(name)
-        self.group = group
-
-    def info(self):
-        return f"Учень: {self.name}, група: {self.group}"
-
-
-class Teacher(Person):
-    def __init__(self, name, subject):
-        super().__init__(name)
-        self.subject = subject
+    def average(self):
+        if not self.grades:
+            return 0
+        return sum(self.grades) / len(self.grades)
 
     def info(self):
-        return f"Викладач: {self.name}, предмет: {self.subject}"
+        print("ПІБ:", self.name)
+        print("Оцінки:", self.grades)
+        print("Середній:", round(self.average(), 2))
+
+student = Student("Ivan Petrenko", [8, 10, 11])
+student.info()
 
 
-//приклад 6
+//Приклад 6
 
-people = [
-    Person("Ivan"),
-    Student("Anna", "IT-10"),
-    Teacher("Olena", "Python")
+class Student:
+    def __init__(self, name, grades):
+        self.name = name
+        self.grades = grades
+
+    def __str__(self):
+        return f"{self.name}: {self.grades}"
+
+student = Student("Olha", [12, 11, 12])
+print(student)
+
+
+//Приклад 7
+
+class Student:
+    def __init__(self, name, grades):
+        self.name = name
+        self.grades = grades
+
+students = [
+    Student("Anna", [10, 11, 12]),
+    Student("Ivan", [8, 9, 10]),
+    Student("Olha", [12, 12, 11])
 ]
 
-for person in people:
-    print(person.info())
+print("Кількість учнів:", len(students))
 
 
-//приклад 7
+//Приклад 8
 
-class Course:
-    def __init__(self, title, teacher):
-        self.title = title
-        self.teacher = teacher
-        self.students = []
+for student in students:
+    print(student.name)
+    print(student.grades)
 
 
-teacher = Teacher("Olena", "Python")
-course = Course("Основи Python", teacher)
+//Приклад 9
+
+class Student:
+    def __init__(self, name, grades):
+        self.name = name
+        self.grades = grades
+
+    def average(self):
+        if not self.grades:
+            return 0
+        return sum(self.grades) / len(self.grades)
+
+students = [
+    Student("Anna", [10, 11, 12]),
+    Student("Ivan", [8, 9, 10]),
+    Student("Olha", [12, 12, 11])
+]
+
+best_student = students[0]
+
+for student in students:
+    if student.average() > best_student.average():
+        best_student = student
+
+print("Найкращий учень:", best_student.name)
+print("Середній:", round(best_student.average(), 2))
 
 
-//приклад 8
+//Приклад 10
 
-class Course:
-    def __init__(self, title, teacher):
-        self.title = title
-        self.teacher = teacher
-        self.students = []
+class Product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
 
-    def add_student(self, student):
-        self.students.append(student)
+product = Product("Keyboard", 1200, 3)
 
-
-course = Course("Python", teacher)
-course.add_student(Student("Anna", "IT-10"))
-course.add_student(Student("Ivan", "IT-10"))
+print(product.name)
+print(product.price)
+print(product.quantity)
 
 
-//приклад 9
+//Приклад 11
 
-def remove_student(self, name):
-    for student in self.students:
-        if student.name.lower() == name.lower():
-            self.students.remove(student)
-            return True
-    return False
+class Product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
 
+    def total_cost(self):
+        return self.price * self.quantity
 
-//приклад 10
-
-def find_student(self, name):
-    for student in self.students:
-        if student.name.lower() == name.lower():
-            return student
-    return None
+product = Product("Mouse", 650, 4)
+print("Загальна вартість:", product.total_cost())
 
 
-student = course.students[0]
+//Приклад 12
 
-if student:
-    print(student.info())
-else:
-    print("Учня не знайдено.")
+product_dict = {
+    "name": "Monitor",
+    "price": 7000,
+    "quantity": 2
+}
+
+dict_total = product_dict["price"] * product_dict["quantity"]
 
 
-//приклад 11
+class Product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
 
-def average_rating(self):
-    if len(self.students) == 0:
-        return 0
+    def total_cost(self):
+        return self.price * self.quantity
 
-    total = 0
+product = Product("Monitor", 7000, 2)
 
-    for student in self.students:
-        total += student.average()
-
-    return total / len(self.students)
-
-//приклад 12
-
-while True:
-    print("\n1 - Додати студента")
-    print("2 - Показати студентів")
-    print("3 - Знайти студента")
-    print("0 - Вихід")
-
-    choice = input("Ваш вибір: ")
-
-    if choice == "1":
-        name = input("ПІБ: ")
-        group = input("Група: ")
-        course.add_student(Student(name, group))
-
-    elif choice == "2":
-        for student in course.students:
-            print(student.info())
-
-    elif choice == "3":
-        name = input("ПІБ для пошуку: ")
-
-        found = None
-
-        for student in course.students:
-            if student.name.lower() == name.lower():
-                found = student
-                break
-
-        if found:
-            print(found.info())
-        else:
-            print("Учня не знайдено.")
-
-    elif choice == "0":
-        break
-
-    else:
-        print("Невідомий пункт меню.")
+print("Словник:", dict_total)
+print("Об'єкт:", product.total_cost())
